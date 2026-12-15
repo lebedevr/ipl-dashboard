@@ -33,6 +33,7 @@ public class BatchConfig {
                 .delimited()
                 .names(FIELD_NAMES)
                 .targetType(MatchInput.class)
+                .linesToSkip(1)
                 .build();
     }
 

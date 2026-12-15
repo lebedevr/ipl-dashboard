@@ -16,7 +16,7 @@ public class MatchDataProcessor implements ItemProcessor<MatchInput, Match> {
         match.setDate(LocalDate.parse(input.getDate()));
         match.setPlayerOfMatch(input.getPlayer_of_match());
         match.setVenue(input.getVenue());
-        
+
         String firstInningsTeam, secondInningsTeam;
         if (input.getToss_decision().equals("bat")) {
             firstInningsTeam = input.getToss_winner();
@@ -39,6 +39,5 @@ public class MatchDataProcessor implements ItemProcessor<MatchInput, Match> {
 
         return match;
     }
-    
 
 }
