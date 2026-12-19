@@ -6,11 +6,12 @@ import io.rlebedev.ipl_dashboard.model.Team;
 import io.rlebedev.ipl_dashboard.repository.MatchRepository;
 import io.rlebedev.ipl_dashboard.repository.TeamRepository;
 
-
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
+@CrossOrigin
 public class TeamController {
 
     private TeamRepository teamRepository;
