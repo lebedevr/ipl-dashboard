@@ -1,5 +1,5 @@
 import { React, useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { MatchDetailsCard } from '../components/MatchDetailsCard';
 import { MatchSmallCard } from '../components/MatchSmallCard';
 import { PieChart } from 'react-minimal-pie-chart';
@@ -7,8 +7,8 @@ import { PieChart } from 'react-minimal-pie-chart';
 import './TeamPage.scss';
 
 export const TeamPage = () => {
-    
-    const [team, setTeam] = useState({matches: []});
+
+    const [team, setTeam] = useState({ matches: [] });
     const { teamName } = useParams();
 
     useEffect(
@@ -21,7 +21,7 @@ export const TeamPage = () => {
             fetchMatches();
         }, [teamName]
     );
-    
+
     if (!team || !team.teamName) {
         return <h1>Team Not Found</h1>
     }
@@ -44,9 +44,13 @@ export const TeamPage = () => {
                 <h3>Latest Matches</h3>
                 <MatchDetailsCard teamName={team.teamName} match={team.matches[0]} />
             </div>
-            { team.matches.slice(1).map(match => <MatchSmallCard teamName={team.teamName} match={match} />) }
-            <div className="more-link"><a href="#">More >></a></div>
-            
+            {team.matches.slice(1).map(match => <MatchSmallCard teamName={team.teamName} match={match} />)}
+            <div className="more-link">
+                <Link to={`/teams/${teamName}/matches/${process.env.REACT_APP_DATA_END_YEAR}`}>
+                    More {">>"}
+                </Link>
+            </div>
+
         </div>
     );
 }
